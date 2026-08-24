@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — HealthDashboard</title>
+<meta name="description" content="How HealthDashboard collects, uses, stores and protects your personal and health information.">
+<style>
+  :root {
+    --ink:#15191c; --muted:#5c686d; --rule:#dde3e4; --ground:#fff;
+    --accent:#0e6b66; --quote:#f2f6f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e6ebeb; --muted:#9aa6aa; --rule:#2a3336; --ground:#11171a;
+             --accent:#59bdb4; --quote:#182022; }
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--ground); color:var(--ink);
+    font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  main { max-width:44rem; margin:0 auto; padding:3rem 1.25rem 5rem; }
+  h1 { font-size:1.9rem; line-height:1.2; margin:0 0 .4rem; }
+  h2 { font-size:1.2rem; margin:2.4rem 0 .6rem; padding-bottom:.3rem; border-bottom:1px solid var(--rule); }
+  h3 { font-size:1rem; margin:1.5rem 0 .4rem; color:var(--muted); }
+  p, li { margin:.6rem 0; }
+  ul { padding-left:1.3rem; }
+  hr { border:0; border-top:1px solid var(--rule); margin:2rem 0; }
+  a { color:var(--accent); }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.88em;
+          background:var(--quote); padding:.1em .35em; border-radius:3px;
+          word-break:break-all; }
+  blockquote { margin:1.2rem 0; padding:.9rem 1.1rem; background:var(--quote);
+                border-left:3px solid var(--accent); border-radius:0 4px 4px 0; }
+  blockquote p { margin:.4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy Policy for HealthDashboard</h1>
+<p><strong>Last updated: August 24, 2026</strong></p>
+<p>HealthDashboard (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is committed to protecting your privacy and the confidentiality of your personal and health information. This Privacy Policy explains how HealthDashboard collects, uses, stores, and protects your information when you use our mobile application and associated services (the &quot;Service&quot;).</p>
+<hr>
+<h2>1. Important Medical &amp; Regulatory Notice</h2>
+<blockquote>
+<p><strong>HealthDashboard is a health report organization and visualization tool. It does NOT provide medical diagnosis, clinical treatment advice, medical interpretation, or automated medical recommendations.</strong></p>
+<p>Always seek the advice of a qualified physician or healthcare professional with any questions you may have regarding medical conditions or test results.</p>
+</blockquote>
+<hr>
+<h2>2. Information We Collect</h2>
+<p>We collect information necessary to provide you with secure health record organization and tracking services:</p>
+<h3>A. Personal Account Information</h3>
+<ul>
+<li><strong>Contact Details</strong>: Name and email address (used for authentication and account verification). We do not collect your phone number.</li>
+<li><strong>Family Profile Details</strong>: Family member names, date of birth, biological sex/gender, and relationship to the primary account holder.</li>
+</ul>
+<h3>B. Health &amp; Laboratory Report Data</h3>
+<ul>
+<li><strong>Uploaded Documents</strong>: Digitally generated laboratory test reports in PDF format. Scanned or image-based documents are not supported.</li>
+<li><strong>Extracted Health Metrics</strong>: Biomarker names, values, units of measurement, reference ranges, and test dates extracted from your uploaded reports.</li>
+<li><strong>Notes &amp; Historical Trends</strong>: Historical parameter comparisons, visual biomarker trends, and user-added record notes.</li>
+</ul>
+<hr>
+<h2>3. How We Use Your Information</h2>
+<p>We use the collected information solely to:</p>
+<ul>
+<li>Organize, parse, and normalize parameters from your laboratory reports.</li>
+<li>Visualize historical biomarker trends over time for you and your family members.</li>
+<li>Enable side-by-side comparison of reports across dates and laboratories.</li>
+<li>Allow you to generate secure, time-limited, revocable access links to share specific reports with your healthcare providers.</li>
+<li>Maintain account security, prevent fraudulent access, and sync data across authorized devices.</li>
+</ul>
+<p><strong>We do NOT sell, rent, monetize, or use your personal or health data for targeted advertising or marketing.</strong></p>
+<hr>
+<h2>4. Data Security &amp; Storage Architecture</h2>
+<p>We treat health data with rigorous security standards:</p>
+<h3>A. Encryption at Rest</h3>
+<ul>
+<li>Local on-device storage utilizes <strong>SQLCipher (256-bit AES database encryption)</strong> (<code>libsqlcipher.so</code>).</li>
+<li>Server-side data is stored in enterprise-grade, encrypted cloud databases.</li>
+</ul>
+<h3>B. Encryption in Transit</h3>
+<ul>
+<li>All data transmission between the mobile application and our backend servers (<code><a href="https://health-backend-production-01b0.up.railway.app/api/v1">https://health-backend-production-01b0.up.railway.app/api/v1</a></code>) is strictly encrypted using modern Transport Layer Security (<strong>TLS / HTTPS</strong>).</li>
+</ul>
+<h3>C. Time-Limited, Revocable Sharing</h3>
+<ul>
+<li>When sharing health reports with doctors or family members, access is granted via cryptographically secure, time-expiring tokens that can be revoked by you at any time.</li>
+</ul>
+<hr>
+<h2>5. Third-Party Service Providers</h2>
+<p>We utilize trusted infrastructure providers strictly to host and process data under strict data protection agreements:</p>
+<ul>
+<li><strong>Backend &amp; Database Infrastructure</strong>: Hosted on secure cloud infrastructure with access controls and audit logging.</li>
+<li><strong>Authentication Services</strong>: Supabase Authentication with encrypted token-based sessions.</li>
+</ul>
+<p>We do not integrate with third-party advertising SDKs or data brokers.</p>
+<hr>
+<h2>6. Your Rights &amp; Data Control</h2>
+<p>You retain full ownership and control over your health information:</p>
+<ul>
+<li><strong>Access &amp; Review</strong>: You can view all raw reports and extracted metrics at any time in the app.</li>
+<li><strong>Revoke Sharing</strong>: You can instantly revoke doctor/guest access tokens.</li>
+<li><strong>Data Deletion</strong>: You can permanently delete your account, and every report and metric belonging to it, from within the app at any time (Profile → Delete account). You may also request deletion by contacting us at the address below.</li>
+</ul>
+<hr>
+<h2>7. Children’s Privacy</h2>
+<p>HealthDashboard allows primary account holders (parents/legal guardians) to manage health records for minor family members within the family profile. We do not knowingly allow children under the age of 13 to create independent accounts without parental management and consent.</p>
+<hr>
+<h2>8. Changes to This Privacy Policy</h2>
+<p>We may update this Privacy Policy periodically. We will notify you of any material changes by updating the &quot;Last updated&quot; date at the top of this policy and notifying you through the application.</p>
+<hr>
+<h2>9. Contact Us</h2>
+<p>If you have questions, concerns, or requests regarding this Privacy Policy or the handling of your health data, please contact us:</p>
+<ul>
+<li><strong>Email</strong>: CONTACT_EMAIL_HERE</li>
+</ul>
+</main>
+</body>
+</html>
