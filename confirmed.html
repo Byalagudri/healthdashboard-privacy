@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email confirmed — HealthDashboard</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --ink:#15191c; --muted:#5c686d; --rule:#dde3e4; --ground:#fff;
+    --accent:#0e6b66; --quote:#f2f6f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e6ebeb; --muted:#9aa6aa; --rule:#2a3336; --ground:#11171a;
+             --accent:#59bdb4; --quote:#182022; }
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--ground); color:var(--ink);
+    font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  main { max-width:44rem; margin:0 auto; padding:3rem 1.25rem 5rem; }
+  h1 { font-size:1.9rem; line-height:1.2; margin:0 0 .4rem; }
+  h2 { font-size:1.2rem; margin:2.4rem 0 .6rem; padding-bottom:.3rem; border-bottom:1px solid var(--rule); }
+  h3 { font-size:1rem; margin:1.5rem 0 .4rem; color:var(--muted); }
+  p, li { margin:.6rem 0; }
+  ul { padding-left:1.3rem; }
+  hr { border:0; border-top:1px solid var(--rule); margin:2rem 0; }
+  a { color:var(--accent); }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.88em;
+          background:var(--quote); padding:.1em .35em; border-radius:3px;
+          word-break:break-all; }
+  blockquote { margin:1.2rem 0; padding:.9rem 1.1rem; background:var(--quote);
+                border-left:3px solid var(--accent); border-radius:0 4px 4px 0; }
+  blockquote p { margin:.4rem 0; }
+</style>
+<style>
+  .state { display:none; }
+  .state.on { display:block; }
+  .big { font-size:2.6rem; line-height:1; margin:0 0 .5rem; }
+</style>
+</head>
+<body>
+<main>
+
+<!-- Supabase verifies the token before redirecting here, so this page only
+     reports an outcome. It never validates anything itself, which is why it
+     can stay static and carries no secrets. Errors arrive in the URL
+     *fragment*, which is never sent to a server. -->
+
+<div id="ok" class="state">
+  <p class="big">✓</p>
+  <h1>Email confirmed</h1>
+  <p>Your HealthDashboard account is active.</p>
+  <p><strong>Open the HealthDashboard app and sign in</strong> with the email
+  and password you just registered. You can close this page.</p>
+</div>
+
+<div id="bad" class="state">
+  <p class="big">⚠</p>
+  <h1>This link has expired</h1>
+  <p>Confirmation links are valid for a limited time, and each one can only be
+  used once. If you already confirmed, your account is active and you can
+  simply sign in.</p>
+  <p><strong>To get a new link:</strong> open the HealthDashboard app, try to
+  sign in, and you will be prompted to confirm your email again.</p>
+  <p id="detail" class="lede"></p>
+</div>
+
+<hr>
+<p class="lede">Need help? <a href="mailto:byalagudri123@gmail.com">byalagudri123@gmail.com</a><br>
+<a href="./">Privacy Policy</a></p>
+
+</main>
+<script>
+  (function () {
+    // Supabase puts both success tokens and errors in the fragment.
+    var raw = (window.location.hash || '').replace(/^#/, '');
+    var q = new URLSearchParams(raw);
+    var err = q.get('error') || q.get('error_code');
+    var desc = q.get('error_description');
+
+    var failed = !!err;
+    document.getElementById(failed ? 'bad' : 'ok').classList.add('on');
+
+    if (failed && desc) {
+      document.getElementById('detail').textContent =
+        decodeURIComponent(desc.replace(/\+/g, ' '));
+    }
+
+    // Drop the fragment so a shared or bookmarked URL cannot replay a token.
+    if (raw && window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  })();
+</script>
+</body>
+</html>
